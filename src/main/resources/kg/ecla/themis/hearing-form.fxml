@@ -40,7 +40,7 @@
     <TextField fx:id="roomField"/>
     <Label fx:id="roomError" managed="false" styleClass="error" visible="false" wrapText="true"/>
 
-    <HBox spacing="16">
+    <HBox alignment="CENTER_RIGHT" spacing="8">
         <VBox.margin><Insets top="18"/></VBox.margin>
         <Button defaultButton="true" onAction="#save" styleClass="primary" text="Save hearing"/>
         <Button cancelButton="true" onAction="#close" text="Cancel"/>

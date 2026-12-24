@@ -20,7 +20,7 @@
 
     <HBox alignment="CENTER_RIGHT" spacing="8">
         <VBox.margin><Insets top="18"/></VBox.margin>
-        <Button cancelButton="true" onAction="#cancel" text="Cancel"/>
         <Button defaultButton="true" onAction="#save" styleClass="primary" text="Save"/>
+        <Button cancelButton="true" onAction="#cancel" text="Cancel"/>
     </HBox>
 </VBox>
