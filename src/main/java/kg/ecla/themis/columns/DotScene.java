@@ -15,6 +15,7 @@ import javafx.stage.Window;
  * If Windows is set to show no animations, it draws one finished picture instead.
  */
 abstract class DotScene extends Region {
+    protected static final double ALWAYS = Double.POSITIVE_INFINITY;
     private static final double LONGEST_FRAME = 0.06; // after a pause the picture must not jump
     private static final double FINISHED = 60; // seconds: by this time everything has arrived
 
@@ -32,8 +33,12 @@ abstract class DotScene extends Region {
     private double frameTime; // seconds since the last frame
     private double pixelScale = 1;
     private long lastFrame;
+    private final double movingSeconds;
+    private double restAt; // when the timer stops, in seconds of "time"
 
-    protected DotScene(Palette palette) {
+    /** @param movingSeconds how long the picture moves after a change; ALWAYS never stops */
+    protected DotScene(Palette palette, double movingSeconds) {
+        this.movingSeconds = movingSeconds;
         renderer = new DotRenderer(palette);
         view.setManaged(false);
         getChildren().add(view);
@@ -51,9 +56,6 @@ abstract class DotScene extends Region {
 
     protected abstract Lamp lamp();
 
-    /** False when nothing moves any more, so the timer can rest. */
-    protected abstract boolean isMoving();
-
     /** How much of the region the picture takes. The chart leaves space for its text. */
     protected double pictureHeight() {
         return getHeight();
@@ -66,6 +68,7 @@ abstract class DotScene extends Region {
             paint();
         } else {
             lastFrame = 0;
+            restAt = time + movingSeconds;
             timer.start();
         }
     }
@@ -123,7 +126,7 @@ abstract class DotScene extends Region {
         lastFrame = now;
         time += frameTime;
         paint();
-        if (!isMoving()) {
+        if (time >= restAt) {
             timer.stop();
         }
     }

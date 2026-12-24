@@ -25,7 +25,7 @@ public class StageChart extends DotScene {
     private final VBox[] captions = new VBox[STAGES.length];
 
     public StageChart() {
-        super(Palette.ON_WHITE);
+        super(Palette.ON_WHITE, BUILD_SECONDS * 2);
         for (int i = 0; i < STAGES.length; i++) {
             numbers[i] = new Label();
             numbers[i].getStyleClass().add("h3");
@@ -106,10 +106,5 @@ public class StageChart extends DotScene {
     @Override
     protected Lamp lamp() {
         return lamp;
-    }
-
-    @Override
-    protected boolean isMoving() {
-        return time < BUILD_SECONDS * 2;
     }
 }

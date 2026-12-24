@@ -28,7 +28,7 @@ public class HeroColumns extends DotScene {
     private double mouseY;
 
     public HeroColumns() {
-        super(Palette.ON_LAPIS);
+        super(Palette.ON_LAPIS, ALWAYS);
         ColumnShape sideShape = new ColumnShape(16, 4, SHAFT, 4);
         left = new Figure(sideShape, -4.5, -1.2, 1);
         middle = new Figure(new ColumnShape(16, 4, SHAFT, DRUMS), 0, 0.6, 0.74);
@@ -131,10 +131,5 @@ public class HeroColumns extends DotScene {
     @Override
     protected Lamp lamp() {
         return lamp;
-    }
-
-    @Override
-    protected boolean isMoving() {
-        return true;
     }
 }

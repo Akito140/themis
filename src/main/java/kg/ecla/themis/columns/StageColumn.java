@@ -8,17 +8,15 @@ public class StageColumn extends DotScene {
     private static final int DRUMS = CaseStage.values().length;
     private static final double SHAFT = 6.4;
     private static final double FAINT = 0.22;
-    private static final double MOVE_SECONDS = 4; // after a change the picture moves this long, then rests
 
     private final Camera camera = new Camera(4, 200);
     private final Lamp lamp = new Lamp(-9, 13, 12);
     private final ColumnShape shape = new ColumnShape(16, 3, SHAFT, DRUMS);
     private final Figure column = new Figure(shape, 0, 0, 1);
     private int reached; // how many drums are solid, 0 when no case is selected
-    private double restAt = MOVE_SECONDS;
 
     public StageColumn() {
-        super(Palette.ON_WHITE);
+        super(Palette.ON_WHITE, 4);
         setPrefSize(200, 440);
         setMinSize(120, 260);
     }
@@ -26,7 +24,6 @@ public class StageColumn extends DotScene {
     /** null means no case is selected. */
     public void setStage(CaseStage stage) {
         reached = stage == null ? 0 : stage.ordinal() + 1;
-        restAt = time + MOVE_SECONDS;
         setAccessibleText(stage == null ? "No case selected" : "Stage: " + stage);
         refresh();
     }
@@ -61,10 +58,5 @@ public class StageColumn extends DotScene {
     @Override
     protected Lamp lamp() {
         return lamp;
-    }
-
-    @Override
-    protected boolean isMoving() {
-        return time < restAt;
     }
 }
