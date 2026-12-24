@@ -6,7 +6,7 @@ numbers and case notes are encrypted. If the laptop is lost, nobody can read the
 
 Capstone project for the course Java Programming Language, E|C LA, Fall 2026.
 
-- **User guide:** [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
+- **User guide:** [docs/USER_GUIDE.md](docs/USER_GUIDE.md) ([PDF](docs/USER_GUIDE.pdf))
 - **Screencast:** _link will be added here_
 - **AI use log:** [AI_LOG.md](AI_LOG.md)
 
@@ -199,4 +199,5 @@ decryption also happen there, so the rest of the app works with plain values.
 - Libraries: [OpenJFX](https://openjfx.io/), [SQLite JDBC](https://github.com/xerial/sqlite-jdbc),
   [JUnit](https://junit.org/).
 - An AI assistant helped to write the code and the documents. [AI_LOG.md](AI_LOG.md) says how it was used
-  and how its work was checked.
+  and how its work was checked. Reference: Anthropic. (2026). *Claude Code* (Claude Opus 5.6)
+  [Large language model]. https://claude.com/claude-code
