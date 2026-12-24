@@ -1,8 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import kg.ecla.themis.columns.StageChart?>
 
-<StackPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="kg.ecla.themis.controller.ReportController">
-    <Label text="Report"/>
-</StackPane>
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="kg.ecla.themis.controller.ReportController">
+    <VBox styleClass="page, report">
+        <Label styleClass="h2" text="Report"/>
+
+        <VBox spacing="8">
+            <Label styleClass="h3" text="Hearings in the next 7 days"/>
+            <Label fx:id="noHearings" styleClass="muted" text="No hearings in the next 7 days"/>
+            <!-- ReportController adds one row for every hearing below this header -->
+            <GridPane fx:id="hearingRows">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="13"/>
+                    <ColumnConstraints percentWidth="8"/>
+                    <ColumnConstraints percentWidth="16"/>
+                    <ColumnConstraints percentWidth="24"/>
+                    <ColumnConstraints percentWidth="29"/>
+                    <ColumnConstraints percentWidth="10"/>
+                </columnConstraints>
+                <Label maxWidth="Infinity" styleClass="report-cell, head" text="Date"/>
+                <Label maxWidth="Infinity" styleClass="report-cell, head" text="Time" GridPane.columnIndex="1"/>
+                <Label maxWidth="Infinity" styleClass="report-cell, head" text="Case" GridPane.columnIndex="2"/>
+                <Label maxWidth="Infinity" styleClass="report-cell, head" text="Client" GridPane.columnIndex="3"/>
+                <Label maxWidth="Infinity" styleClass="report-cell, head" text="Court" GridPane.columnIndex="4"/>
+                <Label maxWidth="Infinity" styleClass="report-cell, head" text="Room" GridPane.columnIndex="5"/>
+            </GridPane>
+        </VBox>
+
+        <HBox spacing="48">
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                <Label styleClass="h3" text="Cases by stage"/>
+                <Label fx:id="noCases" styleClass="muted" text="No cases yet"/>
+                <StageChart fx:id="stageChart" minHeight="320" prefHeight="320"/>
+            </VBox>
+            <VBox minWidth="340" prefWidth="340" spacing="8">
+                <Label styleClass="h3" text="Clients with the most cases"/>
+                <Label fx:id="noClients" styleClass="muted" text="No clients with cases yet"/>
+                <GridPane fx:id="clientRows">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="80"/>
+                        <ColumnConstraints percentWidth="20"/>
+                    </columnConstraints>
+                    <Label maxWidth="Infinity" styleClass="report-cell, head" text="Client"/>
+                    <Label maxWidth="Infinity" styleClass="report-cell, head" text="Cases" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>
