@@ -2,8 +2,10 @@ package kg.ecla.themis;
 
 import java.nio.file.Path;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.scene.layout.StackPane;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
@@ -17,6 +19,8 @@ import kg.ecla.themis.security.LoginGuard;
 
 /** Starts the app and switches between its three big screens: create account, login and main. */
 public class App extends Application {
+    private static final int[] ICON_SIZES = {16, 32, 48}; // Windows picks the best size for each place
+
     private final LoginGuard loginGuard = new LoginGuard(); // one for the whole run, so logout does not reset it
     private Stage stage;
     private Database database;
@@ -33,14 +37,24 @@ public class App extends Application {
         Font.loadFont(App.class.getResourceAsStream("fonts/Geologica-Light.ttf"), 16);
         Font.loadFont(App.class.getResourceAsStream("fonts/Geologica-Medium.ttf"), 16);
 
+        for (int size : ICON_SIZES) {
+            stage.getIcons().add(new Image(App.class.getResourceAsStream("icon-" + size + ".png")));
+        }
         stage.setTitle("Themis");
         stage.setMinWidth(1040);
         stage.setMinHeight(700);
         stage.setScene(new Scene(new StackPane(), 1200, 780));
         stage.getScene().getStylesheets().add(Views.stylesheet());
 
-        database = new Database(dataFile());
-        showStart();
+        try {
+            database = new Database(dataFile());
+            showStart();
+        } catch (DataException e) { // for example, the file is damaged
+            Dialogs.error(null, "The data file cannot be opened: " + dataFile()
+                + "\n\nIf you have a backup, put a copy of it in place of this file.");
+            Platform.exit();
+            return;
+        }
         stage.show();
     }
 
