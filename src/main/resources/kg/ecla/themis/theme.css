@@ -56,12 +56,14 @@
     -fx-text-fill: -white;
 }
 .button.primary:hover { -fx-background-color: -lapis; }
+.button.primary:focused { -fx-border-color: -lapis; -fx-border-width: 2px; -fx-padding: 8px 17px; }
 .button.danger { -fx-text-fill: -error; -fx-border-color: -error; }
 .dark .button { -fx-text-fill: -white; -fx-border-color: -lapis-line; }
 .dark .button:hover { -fx-background-color: -lapis-line; }
 .dark .button:focused { -fx-border-color: -white; }
 .dark .button.primary { -fx-background-color: -white; -fx-border-color: -white; -fx-text-fill: -lapis; }
 .dark .button.primary:hover { -fx-background-color: -sky; }
+.dark .button.primary:focused { -fx-border-color: -ultramarine; -fx-border-width: 2px; -fx-padding: 8px 17px; }
 .button.link, .dark .button.link {
     -fx-background-color: transparent;
     -fx-border-color: transparent transparent -ultramarine transparent;
@@ -80,6 +82,11 @@
     -fx-prompt-text-fill: -muted;
 }
 .text-field { -fx-padding: 9px 14px; }
+.text-area { -fx-padding: 5px 6px; }
+.text-area .scroll-pane, .text-area .viewport, .text-area .content { -fx-background-color: transparent; }
+.text-area .content { -fx-padding: 4px 8px; }
+.combo-box > .list-cell { -fx-padding: 9px 4px 9px 14px; -fx-text-fill: -lapis; -fx-background-color: transparent; }
+.combo-box:showing > .list-cell { -fx-text-fill: -lapis; }
 .text-field:focused, .text-area:focused, .combo-box-base:focused { -fx-border-color: -ultramarine; }
 .dark .text-field {
     -fx-background-color: -lapis;
@@ -87,10 +94,41 @@
     -fx-text-fill: -white;
     -fx-prompt-text-fill: -sky;
 }
-.dark .text-field:focused { -fx-border-color: -white; }
-.date-picker > .text-field, .combo-box-base > .text-field { -fx-border-color: transparent; }
-.date-picker > .arrow-button { -fx-background-color: transparent; }
-.text-area .content { -fx-background-color: -white; -fx-background-radius: 12px; }
+.dark .text-field:focused { -fx-border-color: -white; -fx-border-width: 2px; -fx-padding: 8px 13px; }
+.combo-box-base > .text-field, .combo-box-base > .text-field:focused { -fx-border-color: transparent; -fx-padding: 8px 13px; }
+.combo-box-base > .arrow-button { -fx-background-color: transparent; -fx-padding: 0 14px; }
+.combo-box-base > .arrow-button > .arrow, .date-picker > .arrow-button > .arrow { -fx-background-color: -muted; }
+
+/* Lists: also the one that opens under a combo box */
+.list-view { -fx-background-color: -white; -fx-border-color: -muted; -fx-padding: 1px; }
+.list-cell { -fx-background-color: -white; -fx-text-fill: -lapis; -fx-padding: 9px 14px; }
+.list-cell:filled:hover, .list-cell:filled:selected, .combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell:filled:hover {
+    -fx-background-color: -light-blue;
+    -fx-text-fill: -lapis;
+}
+
+/* The calendar that opens under a date picker */
+.date-picker-popup { -fx-background-color: -white; -fx-border-color: -muted; }
+.date-picker-popup > .month-year-pane { -fx-background-color: -white; }
+.date-picker-popup > * > .spinner { -fx-background-color: transparent; -fx-border-color: transparent; }
+.date-picker-popup > * > .spinner > .button { -fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 8px; }
+.date-picker-popup > .calendar-grid { -fx-background-color: -white; -fx-padding: 0 8px 8px 8px; }
+.date-picker-popup > * > .date-cell { -fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: -lapis; -fx-padding: 7px 10px; -fx-background-radius: 12px; }
+.date-picker-popup > * > .day-name-cell, .date-picker-popup > * > .week-number-cell, .date-picker-popup > * > .previous-month, .date-picker-popup > * > .next-month { -fx-text-fill: -muted; }
+.date-picker-popup > * > .day-cell:hover { -fx-background-color: -light-blue; }
+.date-picker-popup > * > .today { -fx-border-color: -ultramarine; -fx-border-radius: 12px; }
+.date-picker-popup > * > .selected { -fx-background-color: -ultramarine; -fx-text-fill: -white; }
+
+/* Check boxes and scroll bars */
+.check-box { -fx-text-fill: -lapis; }
+.check-box > .box { -fx-background-color: -white; -fx-border-color: -muted; -fx-border-radius: 4px; -fx-background-radius: 4px; }
+.check-box:focused > .box { -fx-border-color: -ultramarine; }
+.check-box:selected > .box > .mark { -fx-background-color: -ultramarine; -fx-background-insets: 0; }
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; }
+.scroll-bar, .scroll-bar > .track, .scroll-bar > .increment-button, .scroll-bar > .decrement-button,
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow, .corner { -fx-background-color: transparent; }
+.scroll-bar > .thumb { -fx-background-color: -sky; -fx-background-insets: 3px; -fx-background-radius: 12px; }
+.scroll-bar > .thumb:hover { -fx-background-color: -muted; }
 
 /* Tables */
 .table-view { -fx-background-color: -white; -fx-border-color: transparent; -fx-padding: 0; }
@@ -99,10 +137,11 @@
     -fx-border-color: transparent transparent -lapis transparent;
     -fx-size: 44px;
 }
-.table-view .column-header .label { -fx-text-fill: -muted; -fx-alignment: center-left; }
+.table-view .column-header .label { -fx-text-fill: -muted; -fx-alignment: center-left; -fx-padding: 0 8px 0 5px; }
 .table-row-cell { -fx-background-color: -white; -fx-border-color: transparent transparent -line transparent; -fx-cell-size: 48px; }
 .table-row-cell:hover { -fx-background-color: -light-blue; }
-.table-row-cell:selected { -fx-background-color: -light-blue; }
+/* The selected row has a blue line on the left: colour alone is too close to :hover */
+.table-row-cell:selected { -fx-background-color: -ultramarine, -light-blue; -fx-background-insets: 0, 0 0 0 4px; }
 .table-cell { -fx-text-fill: -lapis; -fx-alignment: center-left; -fx-border-color: transparent; -fx-padding: 0 12px 0 8px; }
 .table-view .placeholder .label { -fx-text-fill: -muted; }
 
@@ -112,3 +151,6 @@
 .dialog-pane { -fx-background-color: -white; -fx-padding: 16px; }
 .dialog-pane .header-panel { -fx-background-color: -white; }
 .dialog-pane .header-panel .label { -fx-font-family: "Geologica Medium"; -fx-font-size: 22px; }
+.dialog-pane > .button-bar .button:default { -fx-background-color: -ultramarine; -fx-border-color: -ultramarine; -fx-text-fill: -white; }
+.dialog-pane > .button-bar .button:default:hover { -fx-background-color: -lapis; }
+.tooltip { -fx-background-color: -lapis; -fx-text-fill: -white; -fx-background-radius: 12px; -fx-padding: 8px 12px; -fx-font-family: "Geologica Light"; -fx-font-size: 16px; }

@@ -12,7 +12,7 @@ public class StageColumn extends DotScene {
 
     private final Camera camera = new Camera(4, 200);
     private final Lamp lamp = new Lamp(-9, 13, 12);
-    private final ColumnShape shape = new ColumnShape(16, 4, SHAFT, DRUMS);
+    private final ColumnShape shape = new ColumnShape(16, 3, SHAFT, DRUMS);
     private final Figure column = new Figure(shape, 0, 0, 1);
     private int reached; // how many drums are solid, 0 when no case is selected
     private double restAt = MOVE_SECONDS;
