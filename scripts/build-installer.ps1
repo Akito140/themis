@@ -139,6 +139,7 @@ try {
             '--win-per-user-install', # no administrator rights needed, see README.md
             '--win-shortcut',
             '--win-menu',
+            '--win-menu-group', $AppName, # without it the folder in the Start menu is called "Unknown"
             '--win-dir-chooser',
             '--win-upgrade-uuid', $UpgradeUuid
         )
