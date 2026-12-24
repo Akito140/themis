@@ -8,6 +8,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
+import javafx.scene.layout.Region;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
@@ -63,6 +64,7 @@ public final class Dialogs {
         alert.setGraphic(null);
         alert.getDialogPane().getStylesheets().add(Views.stylesheet());
         alert.getDialogPane().setPrefWidth(480);
+        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE); // otherwise JavaFX cuts a long text with "..."
         return alert.showAndWait();
     }
 }
