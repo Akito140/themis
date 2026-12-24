@@ -1,0 +1,12 @@
+# Build output
+target/
+dist/
+
+# Data: never commit a database or a backup
+*.db
+*.db-journal
+
+# Editors
+.vscode/
+.idea/
+*.iml
