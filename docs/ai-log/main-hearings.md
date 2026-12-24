@@ -24,3 +24,5 @@ press the real buttons, fill the hearing form with wrong values, and make a back
 - In a test helper it searched for buttons with two style classes separated by a comma, which JavaFX does not
   support, so no button was found. It first blamed the language of Windows, and a check of the settings showed that
   this was wrong.
+- The keyboard test passed alone and once failed in the full run. It pressed a key before the first layout, when a
+  JavaFX button does not react to keys yet. The cause was proved with a small experiment, and the test was fixed.
