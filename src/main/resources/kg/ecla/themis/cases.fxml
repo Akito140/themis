@@ -33,10 +33,10 @@
             <TableView fx:id="table" VBox.vgrow="ALWAYS">
                 <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/></columnResizePolicy>
                 <columns>
-                    <TableColumn minWidth="108" prefWidth="150" text="Case number">
+                    <TableColumn minWidth="116" prefWidth="150" text="Case number">
                         <cellValueFactory><PropertyValueFactory property="caseNumber"/></cellValueFactory>
                     </TableColumn>
-                    <TableColumn fx:id="clientColumn" minWidth="160" prefWidth="220" text="Client">
+                    <TableColumn fx:id="clientColumn" minWidth="148" prefWidth="220" text="Client">
                         <cellValueFactory><PropertyValueFactory property="clientName"/></cellValueFactory>
                     </TableColumn>
                     <TableColumn fx:id="categoryColumn" minWidth="136" prefWidth="140" text="Category">
@@ -45,7 +45,7 @@
                     <TableColumn minWidth="118" prefWidth="120" text="Stage">
                         <cellValueFactory><PropertyValueFactory property="stage"/></cellValueFactory>
                     </TableColumn>
-                    <TableColumn minWidth="114" prefWidth="120" text="Opened on">
+                    <TableColumn minWidth="120" prefWidth="124" text="Opened on">
                         <cellValueFactory><PropertyValueFactory property="openedOn"/></cellValueFactory>
                     </TableColumn>
                 </columns>
@@ -56,11 +56,11 @@
         <StackPane alignment="TOP_LEFT" maxWidth="280" minWidth="280">
             <Label fx:id="hintLabel" styleClass="muted" text="Choose a case in the table to see its stage and notes. Double click a case to edit it." wrapText="true"/>
             <VBox fx:id="detailsPanel" spacing="8">
-                <Label fx:id="numberLabel" styleClass="h3" wrapText="true"/>
-                <Label fx:id="clientLabel" wrapText="true"/>
-                <StageColumn fx:id="stageColumn" minHeight="168" prefHeight="168"/>
+                <Label fx:id="numberLabel" minHeight="-Infinity" styleClass="h3" wrapText="true"/>
+                <Label fx:id="clientLabel" minHeight="-Infinity" wrapText="true"/>
+                <StageColumn fx:id="stageColumn" maxHeight="440" minHeight="160" prefHeight="440" VBox.vgrow="ALWAYS"/>
                 <Label fx:id="stageLabel" styleClass="strong"/>
-                <TextArea fx:id="notesArea" accessibleText="Notes" editable="false" prefRowCount="3" promptText="No notes" wrapText="true" VBox.vgrow="ALWAYS"/>
+                <TextArea fx:id="notesArea" accessibleText="Notes" editable="false" minHeight="96" prefRowCount="4" promptText="No notes" wrapText="true" VBox.vgrow="SOMETIMES"/>
                 <HBox spacing="8">
                     <VBox.margin><Insets top="8"/></VBox.margin>
                     <Button onAction="#editCase" text="Edit"/>

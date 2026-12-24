@@ -82,7 +82,7 @@ public class ClientsController implements DataScreen {
         int cases = session.clients().countCases(client.getId());
         if (cases > 0) {
             Dialogs.info(window(), "This client cannot be deleted", client.getFullName() + " has "
-                + (cases == 1 ? "1 case" : cases + " cases") + ". Delete the cases or move them to another client first.");
+                + (cases == 1 ? "1 case" : cases + " cases") + ". First delete every case or give it to another client.");
         } else if (Dialogs.confirm(window(), "Delete " + client.getFullName() + "?",
                 "The name and the phone will be deleted. This cannot be undone.", "Delete client")) {
             delete(client);
