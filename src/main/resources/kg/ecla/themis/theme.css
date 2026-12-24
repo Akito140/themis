@@ -1,0 +1,114 @@
+/* Theme "Columns", taken from the web project (docs/BRAND.md there): lapis, blue and white.
+   Colours are written only here. Text is never smaller than 16 px. Lines are 1 px, corners 12 px, no shadows. */
+.root {
+    -lapis: #0a1747;
+    -lapis-line: #22357f;
+    -white: #ffffff;
+    -light-blue: #edf2ff;
+    -ultramarine: #2450f0;
+    -sky: #a9c0ff;
+    -muted: #4a5a94;
+    -line: #d5def7;
+    -success: #276b52;
+    -error: #b0281c;
+    -error-on-dark: #ff8f80;
+
+    -fx-font-family: "Geologica Light";
+    -fx-font-size: 16px;
+    -fx-background-color: -white;
+    -fx-accent: -ultramarine;
+    -fx-focus-color: -ultramarine;
+    -fx-faint-focus-color: transparent;
+}
+
+.label { -fx-text-fill: -lapis; }
+.h1 { -fx-font-family: "Geologica Medium"; -fx-font-size: 56px; }
+.h2 { -fx-font-family: "Geologica Medium"; -fx-font-size: 34px; }
+.h3 { -fx-font-family: "Geologica Medium"; -fx-font-size: 22px; }
+.strong { -fx-font-family: "Geologica Medium"; }
+.lead { -fx-font-size: 20px; }
+.muted { -fx-text-fill: -muted; }
+.error { -fx-text-fill: -error; }
+.success { -fx-text-fill: -success; }
+
+/* Dark surface: login, create account and the header */
+.dark { -fx-background-color: -lapis; }
+.dark .label { -fx-text-fill: -white; }
+.dark .muted { -fx-text-fill: -sky; }
+.dark .error { -fx-text-fill: -error-on-dark; }
+
+/* Buttons: one .primary per screen, everything else is a quiet .button or a .link */
+.button {
+    -fx-background-color: transparent;
+    -fx-border-color: -muted;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-text-fill: -lapis;
+    -fx-padding: 9px 18px;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: -light-blue; }
+.button:focused { -fx-border-color: -ultramarine; }
+.button.primary {
+    -fx-font-family: "Geologica Medium";
+    -fx-background-color: -ultramarine;
+    -fx-border-color: -ultramarine;
+    -fx-text-fill: -white;
+}
+.button.primary:hover { -fx-background-color: -lapis; }
+.button.danger { -fx-text-fill: -error; -fx-border-color: -error; }
+.dark .button { -fx-text-fill: -white; -fx-border-color: -lapis-line; }
+.dark .button:hover { -fx-background-color: -lapis-line; }
+.dark .button:focused { -fx-border-color: -white; }
+.dark .button.primary { -fx-background-color: -white; -fx-border-color: -white; -fx-text-fill: -lapis; }
+.dark .button.primary:hover { -fx-background-color: -sky; }
+.button.link, .dark .button.link {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -ultramarine transparent;
+    -fx-border-radius: 0;
+    -fx-padding: 4px 0;
+}
+.dark .button.link { -fx-border-color: transparent transparent -sky transparent; }
+
+/* Fields */
+.text-field, .text-area, .combo-box-base {
+    -fx-background-color: -white;
+    -fx-border-color: -muted;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-text-fill: -lapis;
+    -fx-prompt-text-fill: -muted;
+}
+.text-field { -fx-padding: 9px 14px; }
+.text-field:focused, .text-area:focused, .combo-box-base:focused { -fx-border-color: -ultramarine; }
+.dark .text-field {
+    -fx-background-color: -lapis;
+    -fx-border-color: -sky;
+    -fx-text-fill: -white;
+    -fx-prompt-text-fill: -sky;
+}
+.dark .text-field:focused { -fx-border-color: -white; }
+.date-picker > .text-field, .combo-box-base > .text-field { -fx-border-color: transparent; }
+.date-picker > .arrow-button { -fx-background-color: transparent; }
+.text-area .content { -fx-background-color: -white; -fx-background-radius: 12px; }
+
+/* Tables */
+.table-view { -fx-background-color: -white; -fx-border-color: transparent; -fx-padding: 0; }
+.table-view .column-header, .table-view .filler, .table-view .column-header-background {
+    -fx-background-color: -white;
+    -fx-border-color: transparent transparent -lapis transparent;
+    -fx-size: 44px;
+}
+.table-view .column-header .label { -fx-text-fill: -muted; -fx-alignment: center-left; }
+.table-row-cell { -fx-background-color: -white; -fx-border-color: transparent transparent -line transparent; -fx-cell-size: 48px; }
+.table-row-cell:hover { -fx-background-color: -light-blue; }
+.table-row-cell:selected { -fx-background-color: -light-blue; }
+.table-cell { -fx-text-fill: -lapis; -fx-alignment: center-left; -fx-border-color: transparent; -fx-padding: 0 12px 0 8px; }
+.table-view .placeholder .label { -fx-text-fill: -muted; }
+
+/* Panels and dialogs */
+.card { -fx-background-color: -light-blue; -fx-background-radius: 12px; -fx-padding: 24px; }
+.form { -fx-background-color: -white; -fx-padding: 32px; -fx-spacing: 6px; }
+.dialog-pane { -fx-background-color: -white; -fx-padding: 16px; }
+.dialog-pane .header-panel { -fx-background-color: -white; }
+.dialog-pane .header-panel .label { -fx-font-family: "Geologica Medium"; -fx-font-size: 22px; }
