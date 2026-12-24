@@ -1,8 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<StackPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="kg.ecla.themis.controller.HearingsController">
-    <Label text="Hearings"/>
-</StackPane>
+<VBox styleClass="page" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="kg.ecla.themis.controller.HearingsController">
+    <fx:define>
+        <ToggleGroup fx:id="periods"/>
+    </fx:define>
+    <HBox styleClass="toolbar">
+        <Label styleClass="h2" text="Hearings"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button onAction="#add" styleClass="primary" text="Add hearing"/>
+    </HBox>
+    <HBox styleClass="toolbar">
+        <ToggleButton fx:id="upcomingTab" onAction="#changePeriod" selected="true" styleClass="tab" text="Upcoming" toggleGroup="$periods"/>
+        <ToggleButton fx:id="pastTab" onAction="#changePeriod" styleClass="tab" text="Past" toggleGroup="$periods"/>
+        <ToggleButton onAction="#changePeriod" styleClass="tab" text="All" toggleGroup="$periods"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="editButton" onAction="#edit" text="Edit"/>
+        <Button fx:id="deleteButton" onAction="#delete" styleClass="danger" text="Delete"/>
+    </HBox>
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+        </columnResizePolicy>
+        <placeholder>
+            <Label fx:id="emptyText"/>
+        </placeholder>
+        <columns>
+            <TableColumn minWidth="120" prefWidth="120" text="Date">
+                <cellValueFactory><PropertyValueFactory property="date"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn minWidth="80" prefWidth="80" text="Time">
+                <cellValueFactory><PropertyValueFactory property="time"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn prefWidth="160" text="Case">
+                <cellValueFactory><PropertyValueFactory property="caseNumber"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn prefWidth="220" text="Client">
+                <cellValueFactory><PropertyValueFactory property="clientName"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn prefWidth="280" text="Court">
+                <cellValueFactory><PropertyValueFactory property="court"/></cellValueFactory>
+            </TableColumn>
+            <TableColumn prefWidth="110" text="Room">
+                <cellValueFactory><PropertyValueFactory property="room"/></cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
+</VBox>
