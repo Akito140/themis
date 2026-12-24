@@ -95,6 +95,8 @@ class MainControllerTest {
         FxHelper.onFx(() -> {
             ButtonBase report = FxHelper.button(root(), "Report");
             assertTrue(report.isFocusTraversable());
+            root().applyCss(); // a button reacts to keys only after the first layout
+            root().layout();
             report.requestFocus();
             press(report, KeyCode.SPACE);
             return null;
