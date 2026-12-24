@@ -1,0 +1,43 @@
+/* The header and the quiet text tabs. Loaded by main.fxml, so every section inside it can use .tab too.
+   Colours come from theme.css. */
+.header { -fx-alignment: center-left; -fx-padding: 16px 32px; -fx-spacing: 32px; }
+.brand { -fx-alignment: center-left; -fx-padding: 0 16px 0 0; -fx-spacing: 16px; }
+
+/* A tab is plain text; the selected one gets a 1 px line below. The second border is the keyboard focus frame. */
+.tab {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent, transparent;
+    -fx-border-insets: 0, -4px -10px -4px -10px;
+    -fx-border-radius: 0, 12px;
+    -fx-text-fill: -muted;
+    -fx-padding: 6px 0;
+    -fx-cursor: hand;
+}
+.tab:hover { -fx-text-fill: -lapis; }
+.tab:selected { -fx-text-fill: -lapis; -fx-border-color: transparent transparent -ultramarine transparent, transparent; }
+.tab:focus-visible { -fx-border-color: transparent, -ultramarine; }
+.tab:selected:focus-visible { -fx-border-color: transparent transparent -ultramarine transparent, -ultramarine; }
+
+.dark .tab, .dark .button.tab { -fx-background-color: transparent; -fx-text-fill: -sky; -fx-border-color: transparent, transparent; }
+.dark .tab:hover, .dark .button.tab:hover { -fx-text-fill: -white; }
+.dark .tab:selected { -fx-text-fill: -white; -fx-border-color: transparent transparent -white transparent, transparent; }
+.dark .tab:focus-visible, .dark .button.tab:focus-visible { -fx-border-color: transparent, -sky; }
+.dark .tab:selected:focus-visible { -fx-border-color: transparent transparent -white transparent, -sky; }
+
+/* Sections: 32 px around the content */
+.page { -fx-background-color: -white; -fx-padding: 32px; -fx-spacing: 16px; }
+.page.report { -fx-spacing: 24px; }
+.toolbar { -fx-alignment: center-left; -fx-spacing: 24px; }
+.page-scroll, .page-scroll > .viewport { -fx-background-color: -white; -fx-padding: 0; }
+
+/* Rows of the report: a thin line under every row, a dark one under the header.
+   Not called .cell, because JavaFX uses that name for the cells of every table. */
+.report-cell { -fx-border-color: transparent transparent -line transparent; -fx-padding: 8px 12px 8px 0; }
+.report-cell.head { -fx-text-fill: -muted; -fx-border-color: transparent transparent -lapis transparent; }
+
+/* A thin scroll bar without arrows */
+.scroll-bar { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: -muted; -fx-background-insets: 3px; -fx-background-radius: 6px; }
+.scroll-bar .thumb:hover { -fx-background-color: -lapis; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-background-color: transparent; -fx-padding: 6px; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-shape: null; -fx-padding: 0; }
