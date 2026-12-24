@@ -140,6 +140,7 @@
 .table-view .column-header .label { -fx-text-fill: -muted; -fx-alignment: center-left; -fx-padding: 0 8px 0 5px; }
 .table-row-cell { -fx-background-color: -white; -fx-border-color: transparent transparent -line transparent; -fx-cell-size: 48px; }
 .table-row-cell:hover { -fx-background-color: -light-blue; }
+.table-row-cell:empty, .table-row-cell:empty:hover { -fx-background-color: -white; -fx-border-color: transparent; }
 /* The selected row has a blue line on the left: colour alone is too close to :hover */
 .table-row-cell:selected { -fx-background-color: -ultramarine, -light-blue; -fx-background-insets: 0, 0 0 0 4px; }
 .table-cell { -fx-text-fill: -lapis; -fx-alignment: center-left; -fx-border-color: transparent; -fx-padding: 0 12px 0 8px; }
@@ -148,7 +149,12 @@
 /* Panels and dialogs */
 .card { -fx-background-color: -light-blue; -fx-background-radius: 12px; -fx-padding: 24px; }
 .form { -fx-background-color: -white; -fx-padding: 32px; -fx-spacing: 6px; }
-.dialog-pane { -fx-background-color: -white; -fx-padding: 16px; }
+/* Padding belongs to the parts, not to the pane: JavaFX forgets the padding of the pane when it counts the height,
+   and the end of a long text is cut */
+.dialog-pane { -fx-background-color: -white; -fx-padding: 0; }
+.dialog-pane:header .header-panel { -fx-padding: 28px 28px 8px 28px; }
+.dialog-pane > .content.label { -fx-padding: 8px 28px 0 28px; }
+.dialog-pane > .button-bar > .container { -fx-padding: 24px 28px 28px 28px; }
 .dialog-pane .header-panel { -fx-background-color: -white; }
 .dialog-pane .header-panel .label { -fx-font-family: "Geologica Medium"; -fx-font-size: 22px; }
 .dialog-pane > .button-bar .button:default { -fx-background-color: -ultramarine; -fx-border-color: -ultramarine; -fx-text-fill: -white; }

@@ -62,6 +62,7 @@ public final class Dialogs {
         alert.setHeaderText(header);
         alert.setGraphic(null);
         alert.getDialogPane().getStylesheets().add(Views.stylesheet());
+        alert.getDialogPane().setPrefWidth(480);
         return alert.showAndWait();
     }
 }

@@ -181,11 +181,24 @@ final class FxHelper {
 
     private static String textOf(Parent root) {
         if (root instanceof DialogPane pane) {
+            assertTextIsNotCut(pane);
             return pane.getHeaderText() + "\n" + pane.getContentText();
         }
         StringBuilder text = new StringBuilder();
         root.lookupAll(".label").forEach(label -> text.append(((Label) label).getText()).append('\n'));
         return text.toString();
+    }
+
+    /** A question about lost data is useless if its end is replaced with "...". */
+    private static void assertTextIsNotCut(DialogPane pane) {
+        pane.applyCss();
+        pane.layout();
+        Label text = (Label) pane.lookup(".content.label");
+        double needed = text.prefHeight(text.getWidth());
+        if (text.getHeight() + 1 < needed) {
+            throw new AssertionError("The text is cut, it needs " + needed + " px but has " + text.getHeight()
+                + ": " + text.getText());
+        }
     }
 
     /** Saves a picture of the window into target/shots, to look at it with own eyes. */
