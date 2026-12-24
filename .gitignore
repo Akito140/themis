@@ -10,3 +10,6 @@ dist/
 .vscode/
 .idea/
 *.iml
+
+# Working copies of parallel Claude sessions
+.claude/
