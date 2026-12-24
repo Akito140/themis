@@ -26,8 +26,6 @@ to install anything else, and you do not need administrator rights.
 
 Themis is now in the Start menu, and there is a Themis icon on your desktop. Double click the icon to start.
 
-![Installer window](img/installer.png)
-
 ### The blue Windows warning
 
 Windows shows this warning for programs from publishers it does not know. Big companies pay for a digital
@@ -40,8 +38,6 @@ If you downloaded the file from the Releases page of the project:
 
 If you got the file from somewhere else, for example in a message, do not run it. Download it again from the
 Releases page.
-
-![Windows warning with the Run anyway button](img/smartscreen.png)
 
 ### Install a newer version
 
@@ -191,7 +187,7 @@ before it deletes a hearing.
 
 - **Hearings in the next 7 days.** What you have to prepare for now.
 - **Cases by stage.** Four columns, one for each stage. The higher the column, the more cases are at that stage.
-- **Top 5 clients.** The clients with the largest number of cases.
+- **Clients with the most cases.** The five clients with the largest number of cases.
 
 The report always shows the current data. If you add a hearing and open the report again, the hearing is there.
 
@@ -305,4 +301,5 @@ backup can bring the data back. Backup files that you saved in other places are 
 | "This file is not a Themis backup" | The file was made by another program or is damaged. Choose a file that you saved with **Back up**. Your current data did not change. |
 | The backup is not saved | Check that the USB drive is connected and has free space, or choose another folder, for example Documents. |
 | Themis is open twice and shows different data | Two windows do not tell each other about changes. Close one of them. |
-| Themis does not start | Restart the computer. If it does not help, install Themis again: your data stays. If it still does not start, the data file may be damaged. Rename the folder `.themis` as in section 9, start Themis, create an account and restore your last backup. |
+| "The data file cannot be opened" | The data file is damaged. If you have a backup, rename the folder `.themis` as in section 9, start Themis, create an account and restore the backup. |
+| Themis does not start | Restart the computer. If it does not help, install Themis again: your data stays. |
